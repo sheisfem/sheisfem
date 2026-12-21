@@ -81,3 +81,15 @@
 .guest-calendly iframe {
   min-width: 0;
 }
+
+.guest-calendly-fallback {
+  font-size: 15px;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guest-page a.guest-calendly-fallback:hover,
+.guest-page a.guest-calendly-fallback:focus-visible {
+  color: var(--guest-accent-text);
+}
