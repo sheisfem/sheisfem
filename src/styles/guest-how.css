@@ -1,0 +1,159 @@
+/* /guest: "how this goes" steps and checklist cards. */
+
+.guest-how {
+  padding: 88px 0;
+  background: var(--cream);
+}
+
+.guest-how-grid {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.guest-how-intro {
+  flex: 1 1 320px;
+  padding: 40px 40px 48px 0;
+}
+
+.guest-script-label {
+  color: var(--ink-soft);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.guest-how-title {
+  margin: 36px 0 0;
+  font-size: clamp(38px, 4.8vw, 60px);
+  line-height: 0.98;
+  white-space: nowrap;
+}
+
+.guest-how-title em {
+  color: var(--orange);
+}
+
+.guest-mic {
+  display: block;
+  width: 150px;
+  height: auto;
+  margin: 36px 0 0 24px;
+  transform: rotate(-7deg);
+}
+
+.guest-steps {
+  flex: 1.15 1 360px;
+  margin: 0;
+  padding: 16px 0;
+  list-style: none;
+}
+
+.guest-step {
+  display: flex;
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.guest-step:last-child {
+  border-bottom: none;
+}
+
+.guest-step-number {
+  color: var(--orange);
+  font-size: 30px;
+  font-style: italic;
+  line-height: 1.62;
+}
+
+.guest-step h3 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.guest-step p {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+}
+
+.guest-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 56px;
+}
+
+.guest-card {
+  flex: 1 1 320px;
+  padding: 30px 28px;
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  box-shadow: 7px 8px 0 rgba(0, 0, 0, 0.06);
+}
+
+.guest-card h3 {
+  margin: 0 0 16px;
+  font-size: 36px;
+  line-height: 1;
+}
+
+.guest-card ul {
+  margin: 0;
+  padding: 0;
+  color: var(--ink-soft);
+  list-style: none;
+}
+
+.guest-card li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 0;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.guest-card-icon {
+  display: grid;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  background: var(--peach);
+  border: 1.5px solid var(--ink);
+}
+
+@media (max-width: 790px) {
+  .guest-how-intro {
+    padding-right: 0;
+  }
+
+  .guest-mic-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .guest-how-title {
+    margin-top: 20px;
+  }
+
+  .guest-mic {
+    flex: none;
+    width: clamp(72px, 20vw, 130px);
+    margin: 20px 0 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .guest-how-title {
+    font-size: 31px;
+  }
+
+  .guest-mic {
+    width: 68px;
+  }
+}

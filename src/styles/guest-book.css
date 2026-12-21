@@ -1,0 +1,83 @@
+/* /guest: booking section with the Calendly embed. */
+
+.guest-book {
+  padding: 88px 0;
+  background-color: var(--peach);
+}
+
+.guest-book-rule {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.guest-book-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  margin-top: 52px;
+}
+
+.guest-book-intro {
+  text-align: center;
+}
+
+.guest-book-head {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 18px;
+}
+
+.guest-book-head h2 {
+  margin: 0;
+  font-size: clamp(30px, 3.6vw, 48px);
+  line-height: 1.02;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.guest-book-head em {
+  color: var(--guest-accent-text);
+}
+
+.guest-calendar {
+  flex: none;
+  width: clamp(88px, 9vw, 112px);
+  height: auto;
+  transform: rotate(-5deg);
+}
+
+.guest-book-intro p {
+  max-width: 46ch;
+  margin: 20px auto 0;
+  color: var(--guest-accent-text);
+}
+
+.guest-calendly-box {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 960px;
+  padding: 8px;
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  box-shadow: 12px 14px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* data-resize lets Calendly set the iframe height to match each step, so the box grows
+   and shrinks with it. The min-height only holds space while the embed loads. */
+.guest-calendly {
+  width: 100%;
+  min-width: 0;
+  min-height: 600px;
+}
+
+/* Calendly sets its own inline min-width; let the widget shrink on phones. */
+.guest-calendly iframe {
+  min-width: 0;
+}
