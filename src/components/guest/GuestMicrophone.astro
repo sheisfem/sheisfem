@@ -1,5 +1,16 @@
 ---
 // Hand-drawn microphone that sits beside "No jargon." in the "how this goes" section.
+// The "on-peach" tone swaps the peach fill and orange sound waves for colours that stay
+// visible on a peach background (used on the home page cover).
+interface Props {
+  tone?: "default" | "on-peach";
+}
+
+const { tone = "default" } = Astro.props;
+const colors =
+  tone === "on-peach"
+    ? { fill: "#fff8ee", waves: "#7e3f10" }
+    : { fill: "#ffbd59", waves: "#ff914d" };
 ---
 
 <svg
@@ -15,7 +26,7 @@
 >
   <path
     d="M58 30C62 8 102 8 106 30C109 52 109 76 105 92C98 112 66 112 60 92C55 74 55 50 58 30Z"
-    fill="#ffbd59"
+    fill={colors.fill}
     stroke="none"
     transform="translate(5 4)"></path>
   <path
@@ -28,5 +39,5 @@
   ></path>
   <path
     d="M28 46C20 56 20 72 27 82M16 36C2 52 2 78 15 94M132 44C140 55 141 70 133 81M144 34C158 50 158 77 146 92"
-    stroke="#ff914d"></path>
+    stroke={colors.waves}></path>
 </svg>

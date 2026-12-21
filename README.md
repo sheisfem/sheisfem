@@ -147,8 +147,9 @@ Resources live in `src/content/resources/` as `.yaml` files. Each resource inclu
 - `publishedWithPost` — optional link to the blog post that controls when the resource appears
 
 The directory groups resources into Explore (tools), Read (books and publications), and Listen
-(podcasts). Featured resources appear on the homepage shortlist. A resource linked through
-`publishedWithPost` remains hidden from the directory, its resource counts, and the homepage until
+(podcasts). The `featured` flag is not displayed anywhere at the moment: the homepage shortlist
+that used it was removed when the home page switched to the podcast announcement. A resource
+linked through `publishedWithPost` remains hidden from the directory and its resource counts until
 the selected post is published. Resources without a linked post remain visible immediately.
 
 For a scheduled post recommendation, create the resource in Keystatic, select the post under

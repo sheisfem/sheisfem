@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  getFeaturedResources,
   getPublishedResources,
   getResourceCta,
   getResourceIcon,
@@ -115,26 +114,6 @@ describe("Given resource helpers", () => {
       expect(getSectionResources(resources, "read").map((item) => item.id)).toEqual([
         "co-intelligence",
         "economist",
-      ]);
-    });
-  });
-
-  describe("When getting featured resources", () => {
-    it("Then returns featured resources alphabetically by name", () => {
-      const resources = [
-        resource("the-economist", "publication", { featured: true, name: "The Economist" }),
-        resource("claude", "tool", { featured: true, name: "Claude" }),
-        resource("canva", "tool", { name: "Canva" }),
-        resource("morning-brew-daily", "podcast", {
-          featured: true,
-          name: "Morning Brew Daily",
-        }),
-      ];
-
-      expect(getFeaturedResources(resources).map((item) => item.data.name)).toEqual([
-        "Claude",
-        "Morning Brew Daily",
-        "The Economist",
       ]);
     });
   });
