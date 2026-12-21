@@ -1,0 +1,217 @@
+---
+import GuestCalendar from "../components/guest/GuestCalendar.astro";
+import GuestChair from "../components/guest/GuestChair.astro";
+import GuestEnvelope from "../components/guest/GuestEnvelope.astro";
+import GuestIcon from "../components/guest/GuestIcon.astro";
+import GuestMicrophone from "../components/guest/GuestMicrophone.astro";
+import "../styles/global.css";
+import "../styles/guest.css";
+import "../styles/guest-invite.css";
+import "../styles/guest-how.css";
+import "../styles/guest-book.css";
+
+// Unlisted podcast guest invite. Kept out of the sitemap and navigation on purpose,
+// and not disallowed in robots.txt so crawlers can still read the noindex tag.
+const title = "You're invited | SheisFEM";
+const description = "A private invitation to be a guest on the SheisFEM podcast.";
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const imageUrl = new URL("/assets/fem-logo.png", Astro.site ?? Astro.url).href;
+
+const calendlyEmbedUrl =
+  "https://calendly.com/sheisfem/chat-with-sheisfem?hide_gdpr_banner=1&hide_event_type_details=1";
+
+const steps = [
+  {
+    number: "01",
+    title: "We talk like friends",
+    body: "20–30 minutes on the money decisions you made in real time: the wins, and the ones you would redo.",
+  },
+  {
+    number: "02",
+    title: "Come as you are",
+    body: "We record on Zoom and only the sound is used, so there is no camera to get ready for.",
+  },
+  {
+    number: "03",
+    title: "Keep 40 minutes",
+    body: "Time to catch up, check your sound and not rush the good part.",
+  },
+];
+
+const cards = [
+  {
+    title: "Before the day",
+    items: [
+      { icon: "headphones", text: "Grab your headphones" },
+      { icon: "room", text: "Claim a quiet room with steady internet" },
+      { icon: "pencil", text: "We will settle your topic and questions together" },
+    ],
+  },
+  {
+    title: "The honest bit",
+    items: [
+      { icon: "mic", text: "Your episode and short clips will be published" },
+      { icon: "heart", text: "This is lived experience, not financial advice" },
+    ],
+  },
+] as const;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href="/assets/fem-logo.png" />
+    <link rel="apple-touch-icon" href="/assets/fem-logo.png" />
+    <meta property="og:site_name" content="SheisFEM" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Caveat:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="guest-page">
+    <header class="guest-header guest-dots">
+      <div class="guest-brand">
+        <img src="/assets/fem-logo.png" alt="SheisFEM logo" width="64" height="64" />
+        <p class="guest-eyebrow">A Podcast Invite</p>
+      </div>
+
+      <div class="guest-invite">
+        <div class="guest-letter-wrap">
+          <GuestEnvelope />
+          <p class="guest-ribbon">For our guest</p>
+          <article class="guest-letter">
+            <GuestChair />
+            <p class="guest-hello">hello,</p>
+            <h1 class="guest-title">I saved you<br />a <em>seat.</em></h1>
+            <p class="guest-letter-copy">
+              I started SheisFEM the year I finally stopped apologising for wanting more. Now the
+              diary has a microphone, and I want to hear how you went after yours: what you asked
+              for, what you built, and what you wish someone had told you sooner.
+            </p>
+            <div class="guest-signoff">
+              <p class="guest-signature">xo, Tomi</p>
+              <a class="guest-button" href="#book">Choose your date</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="guest-how" aria-labelledby="guest-how-title">
+        <div class="guest-container">
+          <div class="guest-how-grid">
+            <div class="guest-how-intro">
+              <p class="guest-script-label">how this goes</p>
+              <div class="guest-mic-row">
+                <h2 id="guest-how-title" class="guest-how-title">
+                  No jargon.<br />No sugarcoating.<br /><em>Just real talk.</em>
+                </h2>
+                <GuestMicrophone />
+              </div>
+            </div>
+
+            <ol class="guest-steps">
+              {
+                steps.map((step) => (
+                  <li class="guest-step">
+                    <span class="guest-step-number" aria-hidden="true">
+                      {step.number}
+                    </span>
+                    <div>
+                      <h3>{step.title}</h3>
+                      <p>{step.body}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+
+          <div class="guest-cards">
+            {
+              cards.map((card) => (
+                <div class="guest-card">
+                  <h3>{card.title}</h3>
+                  <ul>
+                    {card.items.map((item) => (
+                      <li>
+                        <span class="guest-card-icon">
+                          <GuestIcon name={item.icon} />
+                        </span>
+                        <span>{item.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section id="book" class="guest-book guest-dots" aria-labelledby="guest-book-title">
+        <div class="guest-container">
+          <div class="guest-book-rule">
+            <span>The podcast</span>
+            <span>Your entry</span>
+          </div>
+
+          <div class="guest-book-body">
+            <div class="guest-book-intro">
+              <div class="guest-book-head">
+                <h2 id="guest-book-title">Consider yourself <em>asked.</em></h2>
+                <GuestCalendar />
+              </div>
+              <p>
+                No waiting to be let into this room. Pick the day that suits you, and check the time
+                zone on the calendar before you confirm.
+              </p>
+            </div>
+
+            <div class="guest-calendly-box">
+              <div
+                class="calendly-inline-widget guest-calendly"
+                data-url={calendlyEmbedUrl}
+                data-resize="true"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="guest-footer">
+      <div class="guest-container guest-footer-inner">
+        <div class="guest-footer-brand">
+          <img src="/assets/fem-logo.png" alt="" width="48" height="48" />
+          <div>
+            <p class="guest-footer-name">SheisFEM</p>
+            <p class="guest-footer-domain">sheisfem.com</p>
+          </div>
+        </div>
+        <a class="guest-button guest-button-light" href="/">Visit SheisFEM</a>
+      </div>
+    </footer>
+
+    <script is:inline src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  </body>
+</html>
