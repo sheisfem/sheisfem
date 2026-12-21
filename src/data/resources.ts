@@ -123,11 +123,6 @@ export const getSectionResources = (resources: ResourceEntry[], section: Resourc
   return sortResources(resources.filter((resource) => types.includes(resource.data.type)));
 };
 
-export const getFeaturedResources = (resources: ResourceEntry[]) =>
-  resources
-    .filter((resource) => resource.data.featured)
-    .sort((a, b) => a.data.name.localeCompare(b.data.name));
-
 export const getPublishedResources = (
   resources: ResourceEntry[],
   posts: ResourcePublicationPost[],

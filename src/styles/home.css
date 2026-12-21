@@ -29,6 +29,10 @@
   white-space: nowrap;
 }
 
+.cover-eyebrow-sep {
+  color: var(--ink-soft);
+}
+
 .cover-eyebrow .yr {
   color: var(--orange);
   font-family: "Cormorant Garamond", serif;
@@ -51,16 +55,6 @@
   font-weight: 500;
 }
 
-.cover .tagline {
-  margin: 16px 0 0;
-  color: var(--ink-soft);
-  font-family: "Caveat", cursive;
-  font-size: var(--hero-script-size);
-  line-height: var(--hero-script-leading);
-  transform: rotate(-1.5deg);
-  transform-origin: left;
-}
-
 .cover .lede {
   max-width: 44ch;
   margin: 22px 0 0;
@@ -69,19 +63,18 @@
   line-height: 1.65;
 }
 
-.cover .lede::first-letter,
+.cover-cta {
+  margin-top: 34px;
+}
+
 .spread .sp-left .lead::first-letter {
   float: left;
+  color: var(--orange);
   margin: 6px 12px 0 0;
-  color: var(--ink);
   font-family: "Cormorant Garamond", serif;
   font-size: 3.6rem;
   font-weight: 600;
   line-height: 0.72;
-}
-
-.spread .sp-left .lead::first-letter {
-  color: var(--orange);
 }
 
 .cover-side {
@@ -115,20 +108,16 @@
   text-transform: uppercase;
 }
 
-.cover-block .cb-tag svg {
-  width: 13px;
-  height: 13px;
+.cover-mic {
+  display: grid;
+  place-items: center;
+  padding: 24px 0;
 }
 
-.cover-block .cb-quote {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 2.2rem;
-  font-weight: 500;
-  line-height: 1.04;
-}
-
-.cover-block .cb-quote em {
-  font-style: italic;
+.cover-mic svg {
+  width: clamp(130px, 14vw, 190px);
+  height: auto;
+  transform: rotate(-7deg);
 }
 
 .cover-block .cb-foot {
@@ -336,7 +325,33 @@
   }
 
   .cover-block {
-    min-height: 260px;
+    display: grid;
+    min-height: 0;
+    align-items: center;
+    grid-template-columns: 1fr auto;
+    row-gap: 28px;
+    column-gap: 20px;
+  }
+
+  .cover-block .cb-tag {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .cover-block .cb-foot {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .cover-mic {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    padding: 0;
+  }
+
+  .cover-mic svg {
+    width: clamp(96px, 18vw, 140px);
   }
 
   .spread {
